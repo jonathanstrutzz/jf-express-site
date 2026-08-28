@@ -6,7 +6,6 @@ import { ArrowRight, Boxes, Check, MapPinned, Route, ShieldCheck, Truck } from "
 const asset = (file: string) => `${import.meta.env.BASE_URL}assets/${file}`;
 
 import type { LucideIcon } from "lucide-react";
-import { Link } from "wouter";
 import { CoverageMap } from "@/components/CoverageMap";
 import { DispatchTag, OperationalFooter, OperationalHeader } from "@/components/OperationalShell";
 
@@ -35,7 +34,7 @@ export default function Operacao() {
               <DispatchTag>Base de controle · JF Express</DispatchTag>
               <h1 className="mt-4 font-display text-[clamp(4rem,5.8vw,6.1rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.055em]">Uma rota<br />bem <span className="text-[#f26a13]">conduzida.</span></h1>
               <p className="mt-7 max-w-md text-[15px] leading-7 text-black/62">Informações objetivas para entender como a JF Express organiza cada etapa do transporte — do alinhamento da demanda até a entrega.</p>
-              <Link href="/cotacao" className="mt-8 inline-flex h-14 items-center gap-4 bg-[#111111] px-6 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white transition hover:bg-[#f26a13]">Planejar transporte <ArrowRight size={17} /></Link>
+              <a href="#/cotacao" className="mt-8 inline-flex h-14 items-center gap-4 bg-[#111111] px-6 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white transition hover:bg-[#f26a13]">Planejar transporte <ArrowRight size={17} /></a>
             </div>
             <div className="relative min-h-[410px] overflow-hidden border border-black/10 bg-white">
               <img src={assets.operation} alt="Caminhão da frota JF Express em operação rodoviária" className="absolute inset-0 h-full w-full object-cover" />
@@ -73,7 +72,7 @@ export default function Operacao() {
           </div>
         </section>
 
-        <section className="bg-[#111111] px-5 py-16 text-white sm:px-8 lg:px-12 xl:px-20"><div className="mx-auto flex max-w-[1280px] flex-col gap-7 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-5"><Boxes size={31} className="text-[#f26a13]" /><p className="font-display text-[2rem] font-bold uppercase leading-7">Sua operação precisa de uma rota? <span className="text-[#f26a13]">Vamos desenhar.</span></p></div><Link href="/cotacao" className="inline-flex h-12 shrink-0 items-center gap-3 border border-white/25 px-5 text-[10px] font-extrabold uppercase tracking-[0.15em] transition hover:border-[#f26a13] hover:bg-[#f26a13]">Iniciar cotação <ArrowRight size={16} /></Link></div></section>
+        <section className="bg-[#111111] px-5 py-16 text-white sm:px-8 lg:px-12 xl:px-20"><div className="mx-auto flex max-w-[1280px] flex-col gap-7 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-5"><Boxes size={31} className="text-[#f26a13]" /><p className="font-display text-[2rem] font-bold uppercase leading-7">Sua operação precisa de uma rota? <span className="text-[#f26a13]">Vamos desenhar.</span></p></div><a href="#/cotacao" className="inline-flex h-12 shrink-0 items-center gap-3 border border-white/25 px-5 text-[10px] font-extrabold uppercase tracking-[0.15em] transition hover:border-[#f26a13] hover:bg-[#f26a13]">Iniciar cotação <ArrowRight size={16} /></a></div></section>
       </main>
       <OperationalFooter />
     </div>

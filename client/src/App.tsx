@@ -1,9 +1,8 @@
 /** JF Express — Clareza em Movimento: rotas públicas para site, operação, cotação e rastreamento. */
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useEffect, useState } from "react";
 import NotFound from "@/pages/NotFound";
-import { Route, Router as WouterRouter, Switch } from "wouter";
-import { useHashLocation } from "wouter/use-hash-location";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -13,19 +12,20 @@ import Rastreamento from "./pages/Rastreamento";
 
 
 function AppRoutes() {
-  return (
-    <WouterRouter hook={useHashLocation}>
-      <Switch>
-        <Route path={"/"} component={Home} />
-        <Route path={"/operacao"} component={Operacao} />
-        <Route path={"/cotacao"} component={Cotacao} />
-        <Route path={"/rastrear"} component={Rastreamento} />
-        <Route path={"/404"} component={NotFound} />
-        {/* Final fallback route */}
-        <Route component={NotFound} />
-      </Switch>
-    </WouterRouter>
-  );
+  const [path, setPath] = useState(() => window.location.hash.replace(/^#/, "") || "/");
+
+  useEffect(() => {
+    const syncPath = () => setPath(window.location.hash.replace(/^#/, "") || "/");
+    window.addEventListener("hashchange", syncPath);
+    return () => window.removeEventListener("hashchange", syncPath);
+  }, []);
+
+  if (path === "/" || path === "") return <Home />;
+  if (path === "/operacao") return <Operacao />;
+  if (path === "/cotacao") return <Cotacao />;
+  if (path === "/rastrear") return <Rastreamento />;
+  if (path === "/404") return <NotFound />;
+  return <NotFound />;
 }
 
 // NOTE: About Theme

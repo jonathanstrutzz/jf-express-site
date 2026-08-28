@@ -5,7 +5,6 @@
 import { FormEvent, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, ClipboardCheck, Mail, Phone, Search, ShieldCheck } from "lucide-react";
-import { Link } from "wouter";
 import { DispatchTag, OperationalFooter, OperationalHeader } from "@/components/OperationalShell";
 
 const trackingCards: { icon: LucideIcon; title: string; text: string }[] = [
@@ -84,7 +83,7 @@ export default function Rastreamento() {
               </article>
             ))}
           </div>
-          <div className="mt-12 text-center"><Link href="/cotacao" className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/60 transition hover:text-[#f26a13]">Precisa organizar uma nova rota? <ArrowRight size={16} /></Link></div>
+          <div className="mt-12 text-center"><a href="#/cotacao" className="inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/60 transition hover:text-[#f26a13]">Precisa organizar uma nova rota? <ArrowRight size={16} /></a></div>
         </section>
       </main>
       <OperationalFooter />

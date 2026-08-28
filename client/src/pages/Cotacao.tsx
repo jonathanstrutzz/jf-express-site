@@ -29,7 +29,6 @@ import {
   UserRound,
   Weight,
 } from "lucide-react";
-import { Link } from "wouter";
 import { DispatchTag, OperationalFooter, OperationalHeader } from "@/components/OperationalShell";
 
 const steps = [
@@ -160,7 +159,7 @@ export default function Cotacao() {
         <section className="relative overflow-hidden bg-[#f8f8f6] px-5 py-16 sm:px-8 lg:px-12 lg:py-24 xl:px-20">
           <div className="light-grid absolute inset-0" aria-hidden="true" />
           <div className="relative mx-auto max-w-[1280px]">
-            <Link href="/" className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/52 transition hover:text-[#f26a13]"><ArrowLeft size={15} /> Voltar ao site</Link>
+            <a href="#/" className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/52 transition hover:text-[#f26a13]"><ArrowLeft size={15} /> Voltar ao site</a>
             <div className="mt-10 grid gap-12 lg:grid-cols-[0.82fr_1.18fr]">
               <div>
                 <p className="eyebrow">Solicitação de orçamento</p>

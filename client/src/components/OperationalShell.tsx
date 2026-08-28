@@ -6,7 +6,6 @@ import { useState } from "react";
 const asset = (file: string) => `${import.meta.env.BASE_URL}assets/${file}`;
 
 import { ArrowUpRight, Instagram, Menu, X } from "lucide-react";
-import { Link } from "wouter";
 
 const assets = {
   logo: asset("jf-express-logo-cortado.png"),
@@ -28,16 +27,16 @@ export function OperationalHeader() {
       <div className="route-strip" aria-hidden="true" />
       <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[78px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <Link href="/" className="flex items-center" aria-label="JF Express — voltar ao início">
+          <a href="#/" className="flex items-center" aria-label="JF Express — voltar ao início">
             <img src={assets.logo} alt="JF Express Transportadora" className="h-12 w-[170px] object-contain object-left sm:h-[58px] sm:w-[228px]" />
-          </Link>
+          </a>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegação operacional">
-            {links.map(([label, href]) => <Link key={label} href={href} className="light-nav-link text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/64 transition-colors hover:text-[#e85d0a]">{label}</Link>)}
+            {links.map(([label, href]) => <a key={label} href={`#${href}`} className="light-nav-link text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/64 transition-colors hover:text-[#e85d0a]">{label}</a>)}
           </nav>
-          <Link href="/cotacao" className="hidden h-11 items-center gap-2 bg-[#111111] px-5 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white transition hover:bg-[#f26a13] active:scale-[0.97] sm:flex">Cotar transporte <ArrowUpRight size={16} /></Link>
+          <a href="#/cotacao" className="hidden h-11 items-center gap-2 bg-[#111111] px-5 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white transition hover:bg-[#f26a13] active:scale-[0.97] sm:flex">Cotar transporte <ArrowUpRight size={16} /></a>
           <button onClick={() => setOpen((value) => !value)} className="flex h-11 w-11 items-center justify-center border border-black/10 bg-white sm:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"}>{open ? <X size={20} /> : <Menu size={21} />}</button>
         </div>
-        {open && <nav className="border-t border-black/10 bg-white px-5 py-3 sm:hidden" aria-label="Navegação mobile">{links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)} className="flex border-b border-black/8 py-4 text-[11px] font-extrabold uppercase tracking-[0.15em]">{label}</Link>)}</nav>}
+        {open && <nav className="border-t border-black/10 bg-white px-5 py-3 sm:hidden" aria-label="Navegação mobile">{links.map(([label, href]) => <a key={label} href={`#${href}`} onClick={() => setOpen(false)} className="flex border-b border-black/8 py-4 text-[11px] font-extrabold uppercase tracking-[0.15em]">{label}</a>)}</nav>}
       </header>
     </>
   );
